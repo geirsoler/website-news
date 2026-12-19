@@ -433,6 +433,18 @@
                 padding: 0.75rem 0.85rem;
             }
         }
+        #instrumentation-toggle {
+            background: none;
+            border: none;
+            padding: .35rem 0;
+            color: var(--accent);
+            font: inherit;
+            cursor: pointer;
+        }
+        #instrumentation-toggle::before { content: "▸ "; }
+        #instrumentation-toggle[aria-expanded="true"]::before { content: "▾ "; }
+        #symphony-instruments[hidden] { display: none; }
+        #symphony-instruments strong { color: var(--text-bright); }
     </style>
 </head>
 
@@ -527,17 +539,28 @@
                         <tr>
                             <td class="title-cell">
                                 Symphony No. 1
-                                <span class="subtext">Three movements. Organic core themes &amp; episodic flow.</span>
+                                <span class="subtext">Three parts &middot; Third Edition, December 2026</span>
                             </td>
                             <td>2024–26</td>
-                            <td>Full Symphony Orchestra</td>
-                            <td>ca. 35 min</td>
+                            <td>Symphony Orchestra<br>
+                                <button type="button" id="instrumentation-toggle" aria-expanded="false" aria-controls="symphony-instruments">Instrumentation</button>
+                            </td>
+                            <td>approx. 35&nbsp;min</td>
                             <td>
                                 <a href="index.html?subject=Score%20Request:%20Symphony%20No.%201#contact"
                                    class="table-link"
                                    title="Request perusal score for conductor study">
                                     Perusal Score
                                 </a>
+                            </td>
+                        </tr>
+                        <tr id="symphony-instruments" hidden>
+                            <td colspan="5">
+                                <em>Scored for a standard symphony orchestra with double woodwinds.</em><br><br>
+                                <strong>Woodwinds</strong><br>2 flutes (II doubling piccolo), 2 oboes (II doubling cor anglais), 2 clarinets and 2 bassoons.<br><br>
+                                <strong>Brass</strong><br>4 horns, 2 trumpets, 2 tenor trombones, bass trombone and tuba.<br><br>
+                                <strong>Percussion</strong><br>Timpani and 2 percussionists.<br><br>
+                                <strong>Strings</strong><br>Violins I &amp; II, violas, cellos and double basses.
                             </td>
                         </tr>
                     </tbody>
@@ -1347,6 +1370,13 @@
 
             handleHashAccordion();
             window.addEventListener('hashchange', handleHashAccordion);
+        });
+    </script>
+    <script>
+        document.getElementById('instrumentation-toggle').addEventListener('click', function () {
+            const row = document.getElementById(this.getAttribute('aria-controls'));
+            row.hidden = !row.hidden;
+            this.setAttribute('aria-expanded', String(!row.hidden));
         });
     </script>
 </body>
