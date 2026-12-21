@@ -171,7 +171,12 @@
       "youtube": "",
       "thumb": "/images/Forside_thumb.jpg",
       "image": "/images/Forside_thumb.jpg",
-      "links": []
+      "links": [
+        {
+          "label": "Mer om Symfoni No.1",
+          "url": "https://geirsolerod.no/#work-symphony-1"
+        }
+      ]
     }
   ]
 }
